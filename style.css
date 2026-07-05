@@ -1,0 +1,409 @@
+/* =========================
+   Global / Layout
+   ========================= */
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+#map {
+  width: 100%;
+  height: 100%;
+}
+
+/* Ensure Leaflet controls don’t push layout */
+.leaflet-container {
+  font: 14px/1.4 system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+}
+
+/* =========================
+   Title / Branding
+   ========================= */
+.map-title {
+  font-size: 20px;
+  font-weight: bold;
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1100;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255,255,255,.9);
+  padding: 6px 10px;
+  border-radius: 20px;
+  box-shadow: 0 2px 6px rgba(0,0,0,.12);
+  pointer-events: auto;
+}
+.map-title .map-logo {
+  height: 75px;
+  width: auto;
+  display: block;
+}
+.map-attribution {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  z-index: 1100;
+  background: rgba(255,255,255,.85);
+  padding: 4px 8px;
+  border-radius: 6px;
+  box-shadow: 0 1px 3px rgba(0,0,0,.1);
+  font-size: 12px;
+}
+
+/* =========================
+   Input Panel
+   ========================= */
+.coords-input {
+  max-width: 320px;
+  width: 92vw;
+  box-sizing: border-box;
+  background: rgba(255,255,255,.96);
+  border-radius: 10px;
+  padding: 0;
+  box-shadow: 0 6px 18px rgba(0,0,0,.18);
+  overflow: hidden;
+}
+
+.coords-input .panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  background: hsl(357, 92%, 15%);             /* IBM blue vibes; tweak as desired */
+  color: #fff;
+  cursor: pointer;
+  user-select: none;
+}
+
+.coords-input .panel-title {
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.coords-input .panel-toggle {
+  appearance: none;
+  border: 0;
+  border-radius: 8px;
+  padding: 6px 10px;
+  background: rgba(255,255,255,.18);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+.coords-input .panel-toggle:hover {
+  background: rgba(255,255,255,.28);
+}
+
+.coords-input .panel-body {
+  padding: 10px 12px 12px 12px;
+}
+
+/* collapsed behavior */
+.coords-input.collapsed .panel-body {
+  display: none;
+}
+
+/* Inputs inside panel */
+.coords-input input[type="text"],
+.coords-input input[type="number"],
+.coords-input select,
+.coords-input textarea {
+  width: 100%;
+  box-sizing: border-box;
+  margin: 4px 0 8px 0;
+  padding: 8px 10px;
+  border: 1px solid #dcdfe4;
+  border-radius: 8px;
+  background: #fff;
+  outline: none;
+  transition: border-color .15s ease;
+  font: inherit;
+}
+.coords-input textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+.coords-input input:focus,
+.coords-input select:focus,
+.coords-input textarea:focus {
+  border-color: #0f62fe;
+}
+
+/* General style for all parameter buttons */
+.param-btn {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 4px;
+  font-size: 13px;
+  cursor: pointer;
+  margin: 4px 2px;
+  color: #fff;
+  transition: background-color 0.2s ease-in-out;
+}
+
+/* Individual colors */
+#plotBtn {
+  background-color: hsl(357, 81%, 27%); /* Maroon */
+}
+#plotBtn:hover {
+  background-color: hsl(357, 92%, 15%); 
+}
+
+#resetBtn {
+  background-color: hsl(357, 81%, 27%);
+}
+#resetBtn:hover {
+  background-color: hsl(357, 92%, 15%); 
+}
+
+#reloadBtn {
+  background-color: hsl(357, 81%, 27%);
+}
+#reloadBtn:hover {
+  background-color: hsl(357, 92%, 15%); 
+}
+
+
+/* Status banner */
+#statusBanner {
+  font-size: 12px;
+  color: #525252;
+  margin: 4px 0 8px 0;
+}
+
+/* =========================
+   Popup / Report styling
+   ========================= */
+.leaflet-popup-content-wrapper {
+  border-radius: 10px;
+}
+.leaflet-popup-content {
+  margin: 10px 12px;
+}
+.popup-header {
+  font-weight: 800;
+  font-size: 15px;
+  margin-bottom: 6px;
+}
+
+/* Crisp coordinate blocks */
+.coords-input pre,
+.leaflet-popup-content pre {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 12px;
+  line-height: 1.4;
+  background: #f8f8f8;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  padding: 6px;
+  margin: 4px 0 0 0;
+  white-space: pre-wrap; /* wrap long lines */
+  word-break: break-word;
+}
+
+/* Optional: make <code> inline bits a tad nicer */
+.leaflet-popup-content code,
+.coords-input code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  background: #f3f4f6;
+  border: 1px solid #e5e7eb;
+  border-radius: 4px;
+  padding: 0 4px;
+  font-size: 12px;
+}
+
+/* =========================
+   Mouse tracker control
+   ========================= */
+.leaflet-control.mouse-coords {
+  background: rgba(255,255,255,.95);
+  padding: 8px 10px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,.15);
+  font-size: 12px;
+}
+.leaflet-control.mouse-coords b {
+  font-weight: 700;
+}
+.leaflet-control.mouse-coords code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+/* =========================
+   Feature labels (tooltips)
+   ========================= */
+.leaflet-tooltip.feature-label {
+  background: rgba(0,0,0,.75);
+  color: #fff;
+  border: 0;
+  border-radius: 6px;
+  padding: 4px 6px;
+  box-shadow: 0 2px 6px rgba(0,0,0,.2);
+  font-weight: 700;
+}
+
+
+
+@media print {
+  .map-title,
+  .map-attribution,
+  .coords-input,
+  .leaflet-control-container {
+    display: none !important;
+  }
+
+  /* Make the cloned-map popup become a full-width flowing block */
+  .leaflet-popup.print-report-popup,
+  .leaflet-popup.print-report-popup .leaflet-popup-content-wrapper,
+  .leaflet-popup.print-report-popup .leaflet-popup-content {
+    position: static !important;
+    transform: none !important;
+    width: 100% !important;
+    max-width: none !important;
+    box-shadow: none !important;
+    border: none !important;
+    background: #fff !important;
+    padding: 0 !important;
+  }
+  .leaflet-popup.print-report-popup .leaflet-popup-tip { display: none !important; }
+
+  .leaflet-popup.print-report-popup .leaflet-popup-content {
+    padding: 0 !important;
+    margin: 0 !important;
+    break-inside: auto !important;
+    page-break-inside: auto !important;
+  }
+
+  .leaflet-popup.print-report-popup pre {
+    white-space: pre-wrap !important;
+    overflow-wrap: anywhere !important;
+    word-break: break-word !important;
+    font-size: 10px !important;
+    line-height: 1.3 !important;
+    margin: 4px 0 !important;
+  }
+}
+
+
+@media print {
+  /* Ensure the cloned map & popup containers span the full page width */
+  .leaflet-container { width: 100% !important; }
+
+  .leaflet-popup.print-report-popup,
+  .leaflet-popup.print-report-popup .leaflet-popup-content-wrapper,
+  .leaflet-popup.print-report-popup .leaflet-popup-content {
+    position: static !important;
+    transform: none !important;
+    width: 100% !important;        /* <-- full width parent */
+    max-width: none !important;
+    box-shadow: none !important;
+    border: none !important;
+    background: #fff !important;
+    padding: 0 !important;
+    display: block !important;      /* ensure block-level for centering child */
+    float: none !important;         /* avoid any left float behavior */
+    text-align: left !important;
+  }
+
+  .leaflet-popup.print-report-popup .leaflet-popup-tip { display: none !important; }
+
+  /* Center the inner report content */
+  .print-report-body {
+    display: block !important;
+    width: auto !important;
+    max-width: 180mm !important;    /* ~A4-friendly; tweak to taste (e.g., 160–190mm) */
+    margin: 8px auto 0 !important;  /* <-- centers horizontally */
+    break-inside: auto !important;
+    page-break-inside: auto !important;
+  }
+
+  /* Wrap long JSON/coords nicely */
+  .print-report-body pre {
+    white-space: pre-wrap !important;
+    overflow-wrap: anywhere !important;
+    word-break: break-word !important;
+    font-size: 10px !important;
+    line-height: 1.3 !important;
+    margin: 4px 0 !important;
+  }
+
+  /* Keep other UI hidden as before */
+  .map-title,
+  .map-attribution,
+  .coords-input,
+  .leaflet-control-container {
+    display: none !important;
+  }
+}
+
+
+@media print {
+  /* Hide UI chrome */
+  .map-title,
+  .map-attribution,
+  .coords-input,
+  .leaflet-control-container {
+    display: none !important;
+  }
+
+  /* Make the popup stretch full page width */
+  .leaflet-popup.print-report-popup,
+  .leaflet-popup.print-report-popup .leaflet-popup-content-wrapper,
+  .leaflet-popup.print-report-popup .leaflet-popup-content {
+    position: static !important;
+    transform: none !important;
+    width: 100% !important;
+    max-width: none !important;
+    background: #fff !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    display: block !important;
+
+    /* ✅ NEW: flexbox centering */
+    display: flex !important;
+    justify-content: center !important;
+  }
+
+  .leaflet-popup.print-report-popup .leaflet-popup-tip { display: none !important; }
+
+.report-popup {
+  max-width: 700px !important;
+  width: 700px !important;
+  white-space: normal !important;
+}
+.report-popup pre {
+  font-size: 10px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+
+
+
+  /* Inner report body — will be centered by flex parent */
+  .print-report-body {
+    text-align: left !important;
+    max-width: 180mm !important;   /* adjust to taste */
+    width: auto !important;
+    margin: 8px auto 0 !important;
+    break-inside: auto !important;
+    page-break-inside: auto !important;
+  }
+
+  /* Make long JSON/coords wrap and fit */
+  .print-report-body pre {
+    white-space: pre-wrap !important;
+    overflow-wrap: anywhere !important;
+    word-break: break-word !important;
+    font-size: 10px !important;
+    line-height: 1.3 !important;
+    margin: 4px 0 !important;
+  }
+}
+
+

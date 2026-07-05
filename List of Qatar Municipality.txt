@@ -1,0 +1,9 @@
+fid	Qatar Municipality
+1	Umm Slal Municipality
+2	Al Khor and Al Thakhira Municipality
+3	Doha Municipality
+4	Al Daayen Municipality
+5	Al Rayyan Municipality
+6	Al Wakra Municipality
+7	Al Sheehaniya Municipality
+8	Al Shamal Municipality

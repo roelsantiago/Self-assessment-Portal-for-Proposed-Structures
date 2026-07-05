@@ -1,0 +1,28 @@
+1.  Grid-0   #d81231
+2.  Grid-5   #1c16ec
+3.  Grid-10  #1d8a0e
+4.  Grid-15  #dd5625
+5.  Grid-20  #0ce5e8
+6.  Grid-30  #d921c0
+7.  Grid-45  #77ff00
+8.  Grid-50  #204385
+9.  Grid-60  #800080
+10. Grid-75  #51606d
+11. Grid-80  #0080ff
+12. Grid-90  #ffff00
+13. Grid-100 #7e0e0e
+
+
+const grid0=makeGeoJsonLayer('#d81231'),
+      grid5=makeGeoJsonLayer('#1c16ec'),  
+      grid10=makeGeoJsonLayer('#1d8a0e'),
+      grid15=makeGeoJsonLayer('#dd5625'), 
+      grid20=makeGeoJsonLayer('#0ce5e8'),
+      grid30=makeGeoJsonLayer('#d921c0'),
+      grid45=makeGeoJsonLayer('#77ff00'),
+      grid50=makeGeoJsonLayer('#204385'),
+      grid60=makeGeoJsonLayer('#800080'),
+      grid75=makeGeoJsonLayer('#51606d'),
+      grid80=makeGeoJsonLayer('#0080ff'),
+      grid90=makeGeoJsonLayer('#ffff00'), 
+      grid100=makeGeoJsonLayer('#7e0e0e');

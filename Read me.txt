@@ -1,0 +1,22 @@
+Requirement/Instructions:
+
+1. Install Python 3 (you may download from Microsoft Store) - needed to run the http server 8000;
+2. Paste the folder (AeronauticalEasementMap for ANSI) in the Desktop (recommended);
+3. Run the StartServer.bat by double clicking the batch file;
+4. Open any browser (Chrome, Firefox or Edge) and type "htpp://localhost:8000";
+5. The Aeronautical Easement Map Application will be opened;
+6. The application accepts QND95 Easting Northing or WGS84 (AIP, Google Earth and Decdeg format) coordinates;
+7. When a point or an area (polygon) is plotted with the project details provided, the system will automatically generates a CSV file, which can be shared with AND
+   if the proposed structure height exceeded the Allowable height of the corresponding Tile(s).
+   
+   Note: For Circle geometry (centerpoint with radius in meters) is plotted, the system will automatically generated a hexagon circumscribing the drawn circle(oriented along 338°). 
+          CSV file of the hexagon geometry will be generated.
+		 
+8. The system has implemented some spatial rules:
+   a. QND coordinates are restricted within Qatar Peninsula bounding limits, when the encoded coordinates falls outside, a pop-up window informing as such and needs to corrected.
+   b. Only one point is allowed when the geometry is a point (as in the case of Comm/Antenna Tower);
+   c. When a polygon geometry is selected and the encoded coordinates are not in logical order such as self-intersecing polygon, a pop-up window informing that the polygon is invalid
+
+      Note: It is recommended to provide the coordinates in clock-wise order.
+
+	  

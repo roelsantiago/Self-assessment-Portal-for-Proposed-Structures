@@ -1,0 +1,27 @@
+Reference Layer:
+  1. Obstacle Limitation Surface (OTBD)
+     a. Runway Strip 
+     b. Approach 15
+     c. Approach 33
+     d. Take Off Climb 15
+     e. Take Off Climb 33
+     f. Transitional 15
+     g. Transitional 33
+     h. Inner Horizontal
+     i. Conical
+     j. Outer Horizontal
+     k. OFZ Strip 15
+     m OFZ Strip 33
+     n. OFZ Side 15
+     o. OFZ Side 33
+     p. OFZ Approach 15
+     n. OFZ Approach 33
+     o. OFZ Baulked 15
+     q. OFZ Baulked 33
+     r. RESA 15
+     s. RESA 33
+     t. CWY 15
+     u. CWY 33
+  2. BRA
+     a. CNS Bldg Alteration Area    
+     a. 13km Bird Attractive Development         
